@@ -26,7 +26,12 @@
   }
   function next() { go(current + 1); }
   function prev() { go(current - 1); }
-  begin.addEventListener('click', next);
+  // Use delegated, explicit button handling so the cover CTA and the
+  // firecracker-scene CTA work reliably on Safari/iOS as well as desktop.
+  document.addEventListener('click', event => {
+    const target = event.target.closest('#beginBtn, .next-scene');
+    if (target) { event.preventDefault(); next(); }
+  });
   prevButton.addEventListener('click', prev);
   nextButton.addEventListener('click', next);
   dots.forEach(dot => dot.addEventListener('click', () => go(Number(dot.dataset.go))));
