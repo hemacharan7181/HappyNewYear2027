@@ -21,3 +21,29 @@ h1,h2{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0 0 12px;
 @media(max-height:720px){.card{max-height:calc(100svh - 125px);padding-top:25px;padding-bottom:24px}.glyph{font-size:1.6rem;margin-bottom:5px}.body-text{line-height:1.55;margin-top:11px}.polaroid{width:62%;max-width:220px;margin:10px auto}.strip{width:42%;max-width:145px;margin:10px auto}.cover-heart{font-size:48px}}
 @media(max-width:380px){.card{padding-left:21px;padding-right:21px}h2{font-size:1.55rem}.body-text{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ---------- crossed golden firecrackers / sparkler burst ---------- */
+.firecracker-card{overflow:hidden}
+.cracker-stage{height:clamp(190px,34vh,270px);width:100%;position:relative;display:grid;place-items:center;margin:2px auto 0;perspective:700px}
+.cracker{position:absolute;width:130px;height:150px;transform-origin:50% 88%;filter:drop-shadow(0 0 12px #ffb84e)}
+.c-left{transform:rotate(-34deg) translate(-22px,8px);animation:cracker-left 2.2s ease-in-out infinite}
+.c-right{transform:rotate(34deg) translate(22px,8px);animation:cracker-right 2.2s ease-in-out infinite .18s}
+.cracker .stick{position:absolute;left:62px;top:52px;width:7px;height:104px;border-radius:9px;background:linear-gradient(90deg,#8b4d25,#ffd58b 45%,#9b572b);box-shadow:inset 1px 0 #fff8,0 0 8px #ffb84e88}
+.cracker .fuse{position:absolute;left:57px;top:43px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff 0 10%,#fff5a8 18%,#ff9d38 48%,transparent 73%);box-shadow:0 0 12px 6px #ffb63d,0 0 28px 12px #ff7b3e66;animation:fuse-glow .45s steps(2,end) infinite}
+.cracker .tip{position:absolute;left:61px;top:28px;width:8px;height:28px;border-radius:50% 50% 30% 30%;background:linear-gradient(#fff8c6,#ffae42 55%,#e85b2e);box-shadow:0 0 16px 6px #ffc45b;animation:tip-flare .5s ease-in-out infinite alternate}
+.ray-cloud{position:absolute;left:64px;top:40px;width:1px;height:1px;border-radius:50%;background:#fff;box-shadow:
+  0 -45px 2px 1px #fff2a8, 18px -34px 2px 1px #ffbd55, 35px -18px 2px 1px #fff1a1,
+  43px 3px 2px 1px #ff9f50, 31px 26px 2px 1px #ffe6a0, 10px 39px 2px 1px #ffb34d,
+  -15px 37px 2px 1px #fff0a0, -37px 19px 2px 1px #ff9d50, -42px -5px 2px 1px #fff0a0,
+  -29px -29px 2px 1px #ffb34d, -9px -42px 2px 1px #fff;animation:ray-burst .7s ease-out infinite}
+.cracker-heart{position:absolute;font-size:29px;color:#ffe7a9;text-shadow:0 0 20px #ffb74e,0 0 40px #ff8b4e;animation:heart-pulse 1.2s ease-in-out infinite}
+@keyframes cracker-left{0%,100%{transform:rotate(-34deg) translate(-22px,8px)}50%{transform:rotate(-31deg) translate(-22px,2px)}}
+@keyframes cracker-right{0%,100%{transform:rotate(34deg) translate(22px,8px)}50%{transform:rotate(31deg) translate(22px,2px)}}
+@keyframes fuse-glow{50%{opacity:.65;transform:scale(.8)}}
+@keyframes tip-flare{to{transform:scale(1.3);filter:brightness(1.5)}}
+@keyframes ray-burst{0%{opacity:.15;transform:scale(.55)}55%{opacity:1;transform:scale(1.15)}100%{opacity:.2;transform:scale(.8)}}
+@keyframes heart-pulse{50%{transform:scale(1.2);opacity:.75}}
+/* Make the cover CTA reliably receive taps/clicks above decorative layers. */
+.slide.active{isolation:isolate}
+.slide.active .glass{z-index:1}
+.begin-btn,.nav-arrow,.dot-i{position:relative;z-index:5;pointer-events:auto;touch-action:manipulation}
