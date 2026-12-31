@@ -11,14 +11,14 @@
 
   // Each duration gives the recipient enough time to read the full message.
   const timeline=[
-    {name:"lantern",duration:4500},
-    {name:"note",duration:8000},
-    {name:"promise",duration:11500},
-    {name:"toast",duration:10000},
-    {name:"memory",duration:10500},
-    {name:"manifest",duration:9000},
-    {name:"finale",duration:12500}
-  ];
+  {name:"lantern",duration:5500},
+  {name:"note",duration:11000},
+  {name:"promise",duration:13000},
+  {name:"toast",duration:9000},
+  {name:"memory",duration:13000},
+  {name:"manifest",duration:11000},
+  {name:"finale",duration:16000}
+];
   const total=timeline.reduce((sum,scene)=>sum+scene.duration,0);
   const state={running:false,started:0,current:-1,raf:0,timeout:0,pausedAt:0,elapsedBeforePause:0};
 
