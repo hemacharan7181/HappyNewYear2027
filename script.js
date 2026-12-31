@@ -12,7 +12,7 @@
   // Each duration gives the recipient enough time to read the full message.
   const timeline=[
   {name:"lantern",duration:5500},
-  {name:"note",duration:11000},
+  {name:"note",duration:12000},
   {name:"promise",duration:13000},
   {name:"toast",duration:9000},
   {name:"memory",duration:13000},
