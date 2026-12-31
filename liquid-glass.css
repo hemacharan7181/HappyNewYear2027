@@ -11,7 +11,7 @@
 .primary-button,.replay-button{
   position:relative;
   isolation:isolate;
-  overflow:hidden;
+  overflow:visible;
   background:
     linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 43%,rgba(236,177,117,.10)),
     var(--lg-surface)!important;
@@ -140,3 +140,6 @@
     -webkit-backdrop-filter:none;backdrop-filter:none;
   }
 }
+/* Keep the glass sheen clipped only on compact decorative surfaces — never clip letter text. */
+.cover-card,.memory-heart,.photobooth-strip,.primary-button,.replay-button{overflow:hidden}
+.note-paper,.promise-paper,.manifest-card,.polaroid,.cover-memory{overflow:visible}
