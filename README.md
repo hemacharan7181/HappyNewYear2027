@@ -42,3 +42,7 @@ Total duration: about 83.7 seconds. The final scene has a Replay button.
 6. Save, wait for deployment, then hard-refresh the website.
 
 This package does not automatically push to GitHub; commit the extracted files to publish them.
+
+
+## iOS Liquid Glass theme
+The page now loads `liquid-glass.css` after `style.css`. Keep both stylesheets in the repository root. The extra stylesheet applies one shared frosted-glass material to the cover, letter, promise, manifest, memory frames and buttons while preserving the existing scene and firework scripts.
